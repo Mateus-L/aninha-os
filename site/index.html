@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aninha OS: a calm home screen for toddlers</title>
+<meta name="description" content="A calm, offline home screen for toddlers on an old Android tablet: big buttons, small games, letters with real voices, bedtime and screen-time limits. No ads, no accounts, no internet.">
+<meta name="author" content="Mateus Leal">
+<meta property="og:title" content="Aninha OS">
+<meta property="og:description" content="A calm, offline home screen for toddlers, built on an old Android tablet.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mateus-l.github.io/aninha-os/">
+<meta property="og:image" content="https://mateus-l.github.io/aninha-os/media/aninha-os-cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light">
+<!-- No trackers, no analytics, no third-party requests: fonts and media are served from this site. -->
+<style>
+@font-face { font-family: "Baloo 2"; font-weight: 800; font-display: swap; src: url(fonts/baloo-2-latin-800-normal.woff2) format("woff2"); }
+@font-face { font-family: "Atkinson Hyperlegible"; font-weight: 400; font-display: swap; src: url(fonts/atkinson-hyperlegible-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Atkinson Hyperlegible"; font-weight: 700; font-display: swap; src: url(fonts/atkinson-hyperlegible-latin-700-normal.woff2) format("woff2"); }
+
+:root {
+  --night: #16204a;
+  --dusk: #3a3d86;
+  --dawn: #f6a77e;
+  --sun: #ff8a1f;
+  --paper: #fff6ea;
+  --hill: #5c9f55;
+  --ink: #1f1d36;
+  --ink-soft: #4a4763;
+  --star: #fff3c9;
+  --display: "Baloo 2", ui-rounded, "Arial Rounded MT Bold", system-ui, sans-serif;
+  --body: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0;
+  font: 400 1.125rem/1.6 var(--body);
+  color: var(--ink);
+  background: var(--paper);
+}
+/* the page is the tablet's opening stretched over the scroll: night at the top, sunrise, then morning */
+.hero { background: var(--night); }
+.on-dusk { background: linear-gradient(180deg, var(--night) 0, var(--dusk) 100%); }
+.sunrise { background: linear-gradient(180deg, var(--dusk) 0, var(--dawn) 150px, #ffd7b0 65%, var(--paper) 100%); }
+main section.sunrise { padding-top: 170px; }
+[data-lang="en"] [lang="pt"], [data-lang="pt"] [lang="en"] { display: none; }
+
+a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: .08em; }
+:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; border-radius: 6px; }
+
+.wrap { width: min(1120px, 100% - 48px); margin-inline: auto; }
+
+/* ---- top bar ---- */
+.bar { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; color: var(--star); }
+.bar a { font-weight: 700; text-decoration: none; }
+.bar a:hover { text-decoration: underline; }
+.lang { display: inline-flex; border: 2px solid rgba(255,243,201,.5); border-radius: 999px; padding: 3px; gap: 2px; }
+.lang button {
+  font: 700 .95rem/1 var(--body); color: var(--star); background: none; border: 0; border-radius: 999px;
+  padding: 8px 14px; cursor: pointer;
+}
+.lang button[aria-pressed="true"] { background: var(--star); color: var(--night); }
+
+/* ---- hero: night sky with stars ---- */
+.hero { position: relative; color: #fff; padding: 40px 0 96px; }
+.hero::before {
+  content: ""; position: absolute; inset: 0 0 30% 0; pointer-events: none;
+  background-image:
+    radial-gradient(2px 2px at 8% 12%, var(--star) 50%, transparent 52%),
+    radial-gradient(2px 2px at 23% 38%, var(--star) 50%, transparent 52%),
+    radial-gradient(3px 3px at 41% 8%, var(--star) 50%, transparent 52%),
+    radial-gradient(2px 2px at 57% 30%, var(--star) 50%, transparent 52%),
+    radial-gradient(2px 2px at 72% 6%, var(--star) 50%, transparent 52%),
+    radial-gradient(3px 3px at 88% 22%, var(--star) 50%, transparent 52%),
+    radial-gradient(2px 2px at 95% 48%, var(--star) 50%, transparent 52%),
+    radial-gradient(2px 2px at 33% 60%, var(--star) 50%, transparent 52%),
+    radial-gradient(2px 2px at 64% 55%, var(--star) 50%, transparent 52%);
+  opacity: .8;
+}
+.hero-grid { position: relative; display: grid; grid-template-columns: 1fr; gap: 48px; align-items: center; }
+@media (min-width: 960px) { .hero-grid { grid-template-columns: 5fr 7fr; } }
+
+h1 {
+  font: 800 clamp(3.4rem, 15vw, 6.2rem)/.9 var(--display);
+  margin: 0 0 24px; letter-spacing: -.01em;
+  display: flex; flex-wrap: nowrap; align-items: baseline;
+}
+h1 .l { display: inline-block; cursor: pointer; transform-origin: 50% 100%; }
+h1 .l:nth-child(1) { color: #ffb44a; } h1 .l:nth-child(2) { color: #ff8fa3; } h1 .l:nth-child(3) { color: #8fd3ff; }
+h1 .l:nth-child(4) { color: #a7e07a; } h1 .l:nth-child(5) { color: #ffd84a; } h1 .l:nth-child(6) { color: #c7a6ff; }
+h1 .os {
+  font-size: .38em; margin-left: .35em; align-self: center; color: var(--night); background: var(--star);
+  border-radius: 999px; padding: .1em .45em .02em;
+}
+/* the opening: letters fall and bounce in, once */
+@media (prefers-reduced-motion: no-preference) {
+  .js h1 .l { animation: drop .7s cubic-bezier(.3,1.6,.5,1) both; }
+  .js h1 .l:nth-child(2) { animation-delay: .12s; } .js h1 .l:nth-child(3) { animation-delay: .24s; }
+  .js h1 .l:nth-child(4) { animation-delay: .36s; } .js h1 .l:nth-child(5) { animation-delay: .48s; }
+  .js h1 .l:nth-child(6) { animation-delay: .6s; }
+  h1 .l.hop { animation: hop .45s cubic-bezier(.3,1.6,.5,1); }
+}
+@keyframes drop { from { transform: translateY(-1.2em) scaleY(1.1); opacity: 0; } 70% { transform: translateY(0) scaleY(.88); opacity: 1; } to { transform: none; } }
+@keyframes hop { 40% { transform: translateY(-.28em) scaleY(1.06); } 75% { transform: scaleY(.9); } }
+
+.lede { font-size: 1.3rem; line-height: 1.5; max-width: 34ch; margin: 0 0 32px; color: #f3f1ff; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn {
+  display: inline-block; font: 700 1.05rem/1 var(--body); text-decoration: none; padding: 16px 22px; border-radius: 14px;
+  border: 2px solid var(--star);
+}
+.btn.primary { background: var(--sun); border-color: var(--sun); color: var(--night); }
+.btn.primary:hover { background: #ffa24d; border-color: #ffa24d; }
+.btn.ghost { color: var(--star); }
+.btn.ghost:hover { background: rgba(255,243,201,.12); }
+.byline { margin: 28px 0 0; font-size: 1rem; color: #cfd0f2; max-width: 40ch; }
+
+/* the tablet */
+.tablet {
+  margin: 0; background: #23223a; border-radius: 34px; padding: 22px 34px;
+  box-shadow: 0 0 0 3px #3b3a58, 0 30px 60px -20px rgba(5,8,30,.7);
+  position: relative;
+}
+.tablet::before { /* camera dot */
+  content: ""; position: absolute; left: 14px; top: 50%; width: 8px; height: 8px; margin-top: -4px; border-radius: 50%; background: #3b3a58;
+}
+.tablet video { display: block; width: 100%; aspect-ratio: 1024 / 600; border-radius: 6px; background: #000; }
+@media (max-width: 600px) {
+  .tablet { padding: 12px 20px; border-radius: 22px; }
+  .tablet::before { left: 7px; width: 6px; height: 6px; margin-top: -3px; }
+  .bar .long { display: none; }
+}
+@media (min-width: 601px) { .bar .short { display: none; } }
+.tablet figcaption { color: #b9b8d6; font-size: .9rem; margin-top: 12px; text-align: center; }
+
+/* ---- content sections ---- */
+main section { padding: 72px 0; }
+h2 { font: 800 clamp(2rem, 4.5vw, 2.9rem)/1.05 var(--display); margin: 0 0 12px; letter-spacing: -.005em; }
+.intro { max-width: 60ch; margin: 0 0 36px; color: var(--ink-soft); }
+.on-dusk { color: #fff; }
+.on-dusk .intro { color: #ecebff; }
+
+.features { display: grid; gap: 28px 48px; grid-template-columns: 1fr; margin: 0; }
+@media (min-width: 760px) { .features { grid-template-columns: 1fr 1fr; } }
+.features div { border-left: 4px solid var(--star); padding-left: 18px; }
+.features dt { font: 800 1.45rem/1.2 var(--display); margin: 0 0 4px; }
+.features dd { margin: 0; max-width: 46ch; }
+
+.private { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; max-width: 64ch; }
+.private li { padding-left: 34px; position: relative; }
+.private li::before { /* a small sun */
+  content: ""; position: absolute; left: 0; top: .32em; width: 18px; height: 18px; border-radius: 50%;
+  background: var(--sun); box-shadow: 0 0 0 4px rgba(255,138,31,.25);
+}
+
+.steps { counter-reset: step; list-style: none; padding: 0; margin: 0 0 32px; display: grid; gap: 22px; max-width: 70ch; }
+.steps li { counter-increment: step; display: grid; grid-template-columns: 52px 1fr; gap: 16px; align-items: start; }
+.steps li::before {
+  content: counter(step); font: 800 1.6rem/52px var(--display); text-align: center; width: 52px; height: 52px;
+  border-radius: 50%; background: var(--night); color: var(--star);
+}
+.steps strong { display: block; font-size: 1.15rem; }
+code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: .9em; background: rgba(31,29,54,.08); padding: .1em .35em; border-radius: 5px; }
+
+.claude {
+  background: #fff; border-radius: 20px; padding: 28px 30px; max-width: 70ch;
+  border: 2px solid rgba(31,29,54,.12);
+}
+.claude h3 { font: 800 1.5rem/1.2 var(--display); margin: 0 0 8px; }
+.claude p { margin: 0 0 12px; }
+.claude p:last-child { margin-bottom: 0; }
+
+.made { display: grid; gap: 24px 48px; grid-template-columns: 1fr; }
+@media (min-width: 860px) { .made { grid-template-columns: 1fr 1fr; } }
+.made p { margin: 0 0 14px; max-width: 58ch; }
+
+/* ---- footer: the hill ---- */
+footer { position: relative; margin-top: 40px; background: var(--hill); color: #f4ffef; padding: 36px 0 44px; }
+footer::before {
+  content: ""; position: absolute; left: 0; right: 0; top: -59px; height: 60px; background: var(--hill);
+  clip-path: ellipse(70% 100% at 40% 100%);
+}
+footer p { margin: 0 0 8px; max-width: 80ch; font-size: 1rem; }
+footer a { font-weight: 700; }
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js');</script>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="bar">
+      <a href="https://github.com/Mateus-L/aninha-os"><span class="long">github.com/Mateus-L/aninha-os</span><span class="short">GitHub</span></a>
+      <div class="lang" role="group" aria-label="Language / Idioma">
+        <button type="button" data-set="en" aria-pressed="true">EN</button>
+        <button type="button" data-set="pt" aria-pressed="false">PT</button>
+      </div>
+    </div>
+
+    <div class="hero-grid">
+      <div>
+        <h1 aria-label="Aninha OS"><span class="l" aria-hidden="true">A</span><span class="l" aria-hidden="true">n</span><span class="l" aria-hidden="true">i</span><span class="l" aria-hidden="true">n</span><span class="l" aria-hidden="true">h</span><span class="l" aria-hidden="true">a</span><span class="os" aria-hidden="true">OS</span></h1>
+        <p class="lede">
+          <span lang="en">A calm home screen for toddlers, built on an old Android tablet. Big buttons, small games, letters with real voices, bedtime and screen-time limits. No ads, no accounts, no internet.</span>
+          <span lang="pt">Uma tela inicial calma para crianças pequenas, feita sobre um tablet Android antigo. Botões grandes, joguinhos, letras com vozes de verdade, hora de dormir e limite de tempo. Sem anúncios, sem contas, sem internet.</span>
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="https://github.com/Mateus-L/aninha-os"><span lang="en">See the code on GitHub</span><span lang="pt">Ver o código no GitHub</span></a>
+          <a class="btn ghost" href="#install"><span lang="en">Put it on a tablet</span><span lang="pt">Colocar num tablet</span></a>
+        </div>
+        <p class="byline">
+          <span lang="en">Made by <a href="https://github.com/Mateus-L">Mateus Leal</a> for his daughter, and used every day on a Galaxy Tab 3 Lite with Android 4.2.</span>
+          <span lang="pt">Feito por <a href="https://github.com/Mateus-L">Mateus Leal</a> para a filha, e usado todo dia num Galaxy Tab 3 Lite com Android 4.2.</span>
+        </p>
+      </div>
+
+      <figure class="tablet">
+        <video controls playsinline preload="metadata" poster="media/aninha-os-cover.jpg" aria-label="45-second demo of Aninha OS">
+          <source src="media/aninha-os-45s.mp4" type="video/mp4">
+        </video>
+        <figcaption>
+          <span lang="en">45 seconds on the real tablet, with sound. Captions in Portuguese.</span>
+          <span lang="pt">45 segundos no tablet de verdade, com som.</span>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="on-dusk" aria-labelledby="what">
+    <div class="wrap">
+      <h2 id="what"><span lang="en">What's on the tablet</span><span lang="pt">O que tem no tablet</span></h2>
+      <p class="intro">
+        <span lang="en">Everything is drawn in code and works offline. Nothing on screen needs reading.</span>
+        <span lang="pt">Tudo é desenhado em código e funciona offline. Nada na tela precisa de leitura.</span>
+      </p>
+      <dl class="features">
+        <div>
+          <dt><span lang="en">Ten small games</span><span lang="pt">Dez joguinhos</span></dt>
+          <dd><span lang="en">Bubbles, memory, painting, xylophone, a path puzzle, a kitten to feed and bathe, shape blocks, a fidget board, a car ride and letters. No losing, no timers.</span><span lang="pt">Bolhas, memória, pintar, xilofone, caminho, uma gatinha para alimentar e dar banho, blocos de encaixe, painel de brinquedos, carrinho e letras. Sem derrota, sem cronômetro.</span></dd>
+        </div>
+        <div>
+          <dt><span lang="en">Letters with real voices</span><span lang="pt">Letras com vozes de verdade</span></dt>
+          <dd><span lang="en">The whole alphabet with a picture per letter, building family words, popping syllable balloons, and the sound each letter makes: Z buzzes like a bee.</span><span lang="pt">O alfabeto inteiro com uma figura por letra, montar palavras da família, estourar balões de sílabas e o som de cada letra: o Z zumbe como a abelha.</span></dd>
+        </div>
+        <div>
+          <dt><span lang="en">Bedtime</span><span lang="pt">Hora de dormir</span></dt>
+          <dd><span lang="en">At the time you choose, only a quiet screen with a sleeping kitten is left, and the music fades out by itself.</span><span lang="pt">No horário escolhido, só fica uma tela calma com a gatinha dormindo, e a música vai sumindo sozinha.</span></dd>
+        </div>
+        <div>
+          <dt><span lang="en">Screen time</span><span lang="pt">Tempo de uso</span></dt>
+          <dd><span lang="en">Friendly spoken reminders at 10 and 5 minutes, then a rest screen until a grown-up types the PIN.</span><span lang="pt">Avisos falados aos 10 e aos 5 minutos, depois uma tela de descanso até um adulto digitar o PIN.</span></dd>
+        </div>
+        <div>
+          <dt><span lang="en">Cartoons from the SD card</span><span lang="pt">Desenhos do cartão SD</span></dt>
+          <dd><span lang="en">Plays the videos you put in one folder, always from the start, one after another.</span><span lang="pt">Toca os vídeos de uma pasta, sempre do começo, um depois do outro.</span></dd>
+        </div>
+        <div>
+          <dt><span lang="en">A parents' area</span><span lang="pt">Área dos pais</span></dt>
+          <dd><span lang="en">Hold the padlock for two seconds, type the PIN, and set games, limits, bedtime, Wi-Fi, volume, brightness and language (Portuguese or English).</span><span lang="pt">Segure o cadeado por dois segundos, digite o PIN e ajuste jogos, limites, hora de dormir, Wi-Fi, volume, brilho e idioma (português ou inglês).</span></dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="sunrise" aria-labelledby="private">
+    <div class="wrap">
+      <h2 id="private"><span lang="en">Private by how it's built</span><span lang="pt">Privado pelo jeito que é feito</span></h2>
+      <p class="intro"><span lang="en">Not a promise in a policy: things the app simply cannot do.</span><span lang="pt">Não é promessa de política de privacidade: são coisas que o app simplesmente não consegue fazer.</span></p>
+      <ul class="private">
+        <li><span lang="en">No internet permission, so nothing can leave the tablet.</span><span lang="pt">Sem permissão de internet, então nada sai do tablet.</span></li>
+        <li><span lang="en">No accounts, ads, analytics, screen recording or screenshots.</span><span lang="pt">Sem contas, anúncios, análise de uso, gravação de tela nem prints.</span></li>
+        <li><span lang="en">The weekly summary counts minutes per screen on the device and forgets them after 8 weeks.</span><span lang="pt">O resumo semanal conta minutos por tela no próprio aparelho e esquece tudo depois de 8 semanas.</span></li>
+        <li><span lang="en">Every permission it does ask for is listed with the reason in the README.</span><span lang="pt">Cada permissão que ele pede está listada com o motivo no README.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="install" aria-labelledby="install-h">
+    <div class="wrap">
+      <h2 id="install-h"><span lang="en">Put it on a tablet</span><span lang="pt">Colocar num tablet</span></h2>
+      <p class="intro"><span lang="en">About an hour the first time. You need an Android tablet (made for 4.2 to 4.4), its USB cable and a computer.</span><span lang="pt">Cerca de uma hora na primeira vez. Você precisa de um tablet Android (pensado para o 4.2 a 4.4), o cabo USB e um computador.</span></p>
+      <ol class="steps">
+        <li><div><strong><span lang="en">Turn on USB debugging</span><span lang="pt">Ligue a depuração USB</span></strong><span lang="en">In the tablet's developer options, then accept the prompt when you plug it in.</span><span lang="pt">Nas opções do desenvolvedor do tablet, e aceite o aviso ao conectar o cabo.</span></div></li>
+        <li><div><strong><span lang="en">Build the app</span><span lang="pt">Gere o app</span></strong><span lang="en">Install a JDK and the Android command-line tools, then run <code>bash scripts/build.sh</code>.</span><span lang="pt">Instale um JDK e as ferramentas de linha de comando do Android e rode <code>bash scripts/build.sh</code>.</span></div></li>
+        <li><div><strong><span lang="en">Install and make it the home screen</span><span lang="pt">Instale e defina como tela inicial</span></strong><span lang="en">Run <code>adb install -r build/AninhaOS.apk</code>, press Home and pick Aninha OS, Always.</span><span lang="pt">Rode <code>adb install -r build/AninhaOS.apk</code>, aperte o Home e escolha Aninha OS, Sempre.</span></div></li>
+      </ol>
+      <div class="claude">
+        <h3><span lang="en">Easier with Claude</span><span lang="pt">Mais fácil com o Claude</span></h3>
+        <p><span lang="en">This project was designed, written and tested together with Claude. With <a href="https://code.claude.com/docs/en/overview">Claude Code</a> open in the project folder and the tablet plugged in, it reads the docs, runs the build and adb, and adapts the code to your screen or Android version while you approve each step.</span><span lang="pt">Este projeto foi pensado, escrito e testado junto com o Claude. Com o <a href="https://code.claude.com/docs/en/overview">Claude Code</a> aberto na pasta do projeto e o tablet conectado, ele lê a documentação, roda o build e o adb e adapta o código para a sua tela ou versão do Android, enquanto você aprova cada passo.</span></p>
+        <p><a href="https://github.com/Mateus-L/aninha-os#step-by-step-put-aninha-os-on-your-tablet"><span lang="en">Full step-by-step guide and example prompts</span></a><a href="https://github.com/Mateus-L/aninha-os/blob/main/README.pt-BR.md#passo-a-passo-colocando-o-aninha-os-no-seu-tablet"><span lang="pt">Passo a passo completo e pedidos de exemplo</span></a></p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="made">
+    <div class="wrap">
+      <h2 id="made"><span lang="en">How it's made</span><span lang="pt">Como é feito</span></h2>
+      <div class="made">
+        <div>
+          <p><span lang="en">One Android app written in Java, with no libraries and no Gradle. A short script compiles it for Android 4.2 and signs the APK. It replaces the home screen without touching the system, so there is always a way back.</span><span lang="pt">Um único app Android em Java, sem bibliotecas e sem Gradle. Um script curto compila para o Android 4.2 e assina o APK. Ele substitui a tela inicial sem mexer no sistema, então sempre dá para voltar.</span></p>
+          <p><span lang="en">Icons, games and illustrations are drawn with Canvas. The game rules live in plain classes covered by about 270 tests that run on any computer with a JDK.</span><span lang="pt">Ícones, jogos e ilustrações são desenhados com Canvas. As regras dos jogos ficam em classes simples, cobertas por cerca de 270 testes que rodam em qualquer computador com JDK.</span></p>
+        </div>
+        <div>
+          <p><span lang="en">Sound effects are CC0 recordings; music and instruments are synthesised by the project's scripts. Voices were generated with ElevenLabs on the free plan: non-commercial use with attribution, and outside the Apache-2.0 licence of the code.</span><span lang="pt">Os efeitos sonoros são gravações CC0; músicas e instrumentos são sintetizados pelos scripts do projeto. As vozes foram geradas no ElevenLabs, plano gratuito: uso não comercial com atribuição, fora da licença Apache-2.0 do código.</span></p>
+          <p><span lang="en">Tested every day on one device. Other tablets have not been tried yet, so read the compatibility notes first.</span><span lang="pt">Testado todo dia em um aparelho. Outros tablets ainda não foram testados, então leia as notas de compatibilidade antes.</span> <a href="https://github.com/Mateus-L/aninha-os/blob/main/docs/compatibility.md"><span lang="en">Compatibility</span><span lang="pt">Compatibilidade</span></a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><span lang="en">Aninha OS by <a href="https://github.com/Mateus-L">Mateus Leal</a>. Code under the <a href="https://github.com/Mateus-L/aninha-os/blob/main/LICENSE">Apache-2.0 licence</a>; voices by <a href="https://elevenlabs.io">ElevenLabs</a> (non-commercial); built with the help of <a href="https://claude.ai">Claude</a>.</span><span lang="pt">Aninha OS, por <a href="https://github.com/Mateus-L">Mateus Leal</a>. Código sob a <a href="https://github.com/Mateus-L/aninha-os/blob/main/LICENSE">licença Apache-2.0</a>; vozes do <a href="https://elevenlabs.io">ElevenLabs</a> (uso não comercial); feito com a ajuda do <a href="https://claude.ai">Claude</a>.</span></p>
+    <p><span lang="en">This page loads no trackers and nothing from other sites. Fonts: Baloo 2 and Atkinson Hyperlegible (SIL OFL).</span><span lang="pt">Esta página não carrega rastreadores nem nada de outros sites. Fontes: Baloo 2 e Atkinson Hyperlegible (SIL OFL).</span></p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var buttons = document.querySelectorAll('.lang button');
+  function setLang(l) {
+    root.setAttribute('data-lang', l);
+    root.lang = l === 'pt' ? 'pt-BR' : 'en';
+    for (var i = 0; i < buttons.length; i++) buttons[i].setAttribute('aria-pressed', String(buttons[i].getAttribute('data-set') === l));
+    try { localStorage.setItem('aninha-lang', l); } catch (e) {}
+  }
+  var saved = null;
+  try { saved = localStorage.getItem('aninha-lang'); } catch (e) {}
+  if (saved === 'pt' || saved === 'en') setLang(saved);
+  else if ((navigator.language || '').toLowerCase().indexOf('pt') === 0) setLang('pt');
+  for (var i = 0; i < buttons.length; i++) buttons[i].addEventListener('click', function () { setLang(this.getAttribute('data-set')); });
+
+  // tap a letter and it hops, like in the tablet's opening
+  var letters = document.querySelectorAll('h1 .l');
+  for (var j = 0; j < letters.length; j++) {
+    letters[j].addEventListener('click', function () {
+      var el = this; el.classList.remove('hop'); void el.offsetWidth; el.classList.add('hop');
+    });
+  }
+})();
+</script>
+</body>
+</html>

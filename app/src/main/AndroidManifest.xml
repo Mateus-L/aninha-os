@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Aninha OS - manifest.
+  Decisoes (ver docs/adr):
+  - minSdk = targetSdk = 17: o tablet e Android 4.2.2 (Trilha "Modo sistema", sem ROM).
+  - SEM android.permission.INTERNET (ADR-006): nenhuma transmissao e verificavel aqui.
+  - allowBackup=false: bloqueia extracao do PIN/biblioteca via "adb backup".
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="br.aninhaos.app"
+    android:versionCode="48"
+    android:versionName="0.10.8">
+
+    <uses-sdk android:minSdkVersion="17" android:targetSdkVersion="17" />
+
+    <uses-permission android:name="android.permission.CAMERA" />
+    <!-- Fotos ficam em getExternalFilesDir(); ate a API 18 isso exige a permissao. -->
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="18" />
+    <!-- Leitura de filmes/desenhos/fotos do cartao SD. -->
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <!-- Wi-Fi administrativo (liga/desliga) - so na area dos responsaveis. -->
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
+    <!-- Tela de bloqueio Aninha (ADR-013): troca o "deslize para desbloquear" do Android.
+         So vale para bloqueio SEM senha; bloqueio com senha do Android nao e afetado. -->
+    <uses-permission android:name="android.permission.DISABLE_KEYGUARD" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- Balao "faltam X minutinhos" por cima dos jogos (B1). Na API 17 e concedida na instalacao. -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <!-- Brilho da tela na area do papai (Settings.System). Na API 17 e concedida na instalacao. -->
+    <uses-permission android:name="android.permission.WRITE_SETTINGS" />
+    <!-- musica da Hora de dormir segue tocando com a tela apagada (so CPU, nunca a tela) -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <!-- resumo semanal: saber qual tela/jogo esta na frente (getRunningTasks; so na API <= 20) -->
+    <uses-permission android:name="android.permission.GET_TASKS" />
+    <!-- #7: fechar jogos esquecidos em segundo plano (permissao normal, sem root) -->
+    <uses-permission android:name="android.permission.KILL_BACKGROUND_PROCESSES" />
+    <!-- v0.7.8: devolver a crianca ao jogo quando ela segura o Home e abre a lista de recentes -->
+    <uses-permission android:name="android.permission.REORDER_TASKS" />
+
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-feature android:name="android.hardware.camera.autofocus" android:required="false" />
+
+    <application
+        android:label="@string/app_name"
+        android:icon="@drawable/ic_launcher"
+        android:theme="@style/AninhaTheme"
+        android:allowBackup="false"
+        android:hardwareAccelerated="true">
+
+        <activity
+            android:name=".launcher.HomeActivity"
+            android:launchMode="singleTask"
+            android:stateNotNeeded="true"
+            android:clearTaskOnLaunch="true"
+            android:excludeFromRecents="true"
+            android:screenOrientation="sensorLandscape"
+            android:configChanges="orientation|keyboardHidden|screenSize|keyboard|navigation">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.HOME" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity android:name=".library.GamesActivity"
+            android:screenOrientation="sensorLandscape"
+            android:configChanges="orientation|keyboardHidden|screenSize" />
+
+        <activity android:name=".games.BubblesActivity" android:screenOrientation="sensorLandscape" android:configChanges="orientation|keyboardHidden|screenSize" />
+        <activity android:name=".games.MemoryActivity" android:screenOrientation="sensorLandscape" android:configChanges="orientation|keyboardHidden|screenSize" />
+        <activity android:name=".games.PaintActivity" android:screenOrientation="sensorLandscape" android:configChanges="orientation|keyboardHidden|screenSize" />
+        <activity android:name=".games.XylophoneActivity" android:screenOrientation="sensorLandscape" android:configChanges="orientation|keyboardHidden|screenSize" />
+        <activity android:name=".games.PathGameActivity" android:screenOrientation="sensorLandscape" android:configChanges="orientation|keyboardHidden|screenSize" />
+        <activity android:name=".games.PetActivity" android:screenOrientation="sensorLandscape" android:configChanges="orientation|keyboardHidden|screenSize" />
+        <activity android:name=".games.BlocksActivity" android:screenOrientation="sensorLandscape" android:configChanges="orientation|keyboardHidden|screenSize" />
+        <activity android:name=".games.ToolsActivity" android:screenOrientation="sensorLandscape" android:configChanges="orientation|keyboardHidden|screenSize" />
+        <activity android:name=".games.CarActivity" android:screenOrientation="sensorLandscape" android:configChanges="orientation|keyboardHidden|screenSize" />
+        <activity android:name=".games.LettersActivity" android:screenOrientation="sensorLandscape" android:configChanges="orientation|keyboardHidden|screenSize" />
+
+        <activity android:name=".camera.CameraActivity"
+            android:screenOrientation="landscape"
+            android:configChanges="orientation|keyboardHidden|screenSize" />
+
+        <activity android:name=".media.MediaActivity"
+            android:screenOrientation="sensorLandscape"
+            android:configChanges="orientation|keyboardHidden|screenSize" />
+
+        <activity android:name=".media.ViewerActivity"
+            android:screenOrientation="sensorLandscape"
+            android:configChanges="orientation|keyboardHidden|screenSize" />
+
+        <activity android:name=".media.PlayerActivity"
+            android:screenOrientation="sensorLandscape"
+            android:configChanges="orientation|keyboardHidden|screenSize" />
+
+        <activity android:name=".parental.PinActivity"
+            android:screenOrientation="sensorLandscape"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:windowSoftInputMode="stateAlwaysHidden"
+            android:configChanges="orientation|keyboardHidden|screenSize" />
+
+        <activity android:name=".parental.ParentalActivity"
+            android:screenOrientation="sensorLandscape"
+            android:excludeFromRecents="true"
+            android:configChanges="orientation|keyboardHidden|screenSize" />
+
+        <activity android:name=".parental.AppPickerActivity"
+            android:screenOrientation="sensorLandscape"
+            android:excludeFromRecents="true"
+            android:configChanges="orientation|keyboardHidden|screenSize" />
+
+        <!-- Tela de bloqueio: tarefa propria, para voltar exatamente onde a crianca estava. -->
+        <activity android:name=".lock.LockActivity"
+            android:launchMode="singleInstance"
+            android:taskAffinity="br.aninhaos.app.lock"
+            android:excludeFromRecents="true"
+            android:screenOrientation="sensorLandscape"
+            android:configChanges="orientation|keyboardHidden|screenSize|keyboard|navigation" />
+
+        <!-- Hora de descansar (B1): tarefa propria, fora dos recentes, por cima do bloqueio. -->
+        <!-- Hora de dormir: abre sozinha no horario (servico) ou pelo card da Home. Uma instancia so. -->
+        <activity android:name=".lock.BedtimeActivity"
+            android:launchMode="singleInstance"
+            android:taskAffinity="br.aninhaos.app.dormir"
+            android:excludeFromRecents="true"
+            android:screenOrientation="sensorLandscape"
+            android:configChanges="orientation|keyboardHidden|screenSize" />
+        <activity android:name=".lock.TimeUpActivity"
+            android:launchMode="singleInstance"
+            android:taskAffinity="br.aninhaos.app.descanso"
+            android:excludeFromRecents="true"
+            android:screenOrientation="sensorLandscape"
+            android:configChanges="orientation|keyboardHidden|screenSize|keyboard|navigation" />
+
+        <service android:name=".lock.LockService" android:exported="false" />
+
+        <!-- Porta administrativa da ponte ADB (B3): exportada, mas o proprio provider exige uid do
+             shell do adb (2000) ou root. Nenhum app instalado no tablet consegue usar. -->
+        <provider android:name=".library.AdminProvider"
+            android:authorities="br.aninhaos.app.admin"
+            android:exported="true" />
+
+        <receiver android:name=".lock.BootReceiver" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Desliga o Wi-Fi 30 min depois de ligado pelos responsaveis (ADR R6). Nao exportado. -->
+        <receiver android:name=".parental.WifiOffReceiver" android:exported="false" />
+    </application>
+</manifest>

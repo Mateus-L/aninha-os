@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tema base do framework (sem AndroidX - ADR-002). Tela cheia, sem barra de titulo. -->
+    <style name="AninhaTheme" parent="@android:style/Theme.Holo.Light.NoActionBar.Fullscreen">
+        <item name="android:windowBackground">@color/bg</item>
+        <item name="android:windowAnimationStyle">@android:style/Animation.Activity</item>
+        <item name="android:windowContentOverlay">@null</item>
+    </style>
+    <color name="bg">#FFF6EC</color>
+</resources>

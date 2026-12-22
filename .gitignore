@@ -1,0 +1,10 @@
+build/
+keystore/
+private/
+*.jks
+*.keystore
+keystore.properties
+local.properties
+__pycache__/
+*.apk
+*.log
