@@ -97,7 +97,7 @@ build usadas aqui são programas de Linux).
 ### 3. Baixar o código e gerar o app
 
 ```bash
-git clone <este repositório> aninha-os && cd aninha-os
+git clone https://github.com/Mateus-L/aninha-os.git && cd aninha-os
 bash scripts/test.sh                              # testes da lógica pura, só precisa do JDK
 TOOLS_DIR=~/tools bash scripts/check_compile.sh   # conferência rápida da compilação para a API 17
 TOOLS_DIR=~/tools bash scripts/build.sh           # -> build/AninhaOS.apk

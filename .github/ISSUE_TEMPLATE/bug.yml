@@ -1,0 +1,35 @@
+name: Bug / Problema
+description: Something does not work on your tablet. / Algo não funciona no seu tablet.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please do not attach photos, videos or screenshots that show a child, a name or personal media.
+        Não anexe foto, vídeo ou print que mostre criança, nome ou arquivo pessoal.
+  - type: input
+    id: device
+    attributes:
+      label: Tablet and Android version / Tablet e versão do Android
+      placeholder: Samsung SM-T111M, Android 4.2.2
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Aninha OS version / Versão do Aninha OS
+      placeholder: 0.10.8
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect? / O que aconteceu e o que você esperava?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce / Passos para repetir
+    validations:
+      required: true

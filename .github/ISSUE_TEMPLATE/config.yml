@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security problem / Problema de segurança
+    url: https://github.com/Mateus-L/aninha-os/security/advisories/new
+    about: Please report it privately. / Relate em particular, por aqui.

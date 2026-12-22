@@ -1,0 +1,20 @@
+name: Tested on another tablet / Testei em outro tablet
+description: Tell us what worked, so we can update the compatibility page. / Conte o que funcionou.
+labels: [compatibility]
+body:
+  - type: input
+    id: device
+    attributes:
+      label: Tablet, Android version and screen size / Tablet, versão do Android e tamanho da tela
+    validations:
+      required: true
+  - type: textarea
+    id: worked
+    attributes:
+      label: What worked / O que funcionou
+    validations:
+      required: true
+  - type: textarea
+    id: failed
+    attributes:
+      label: What did not work / O que não funcionou

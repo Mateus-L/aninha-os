@@ -3,7 +3,7 @@
 Versions follow the app's `versionName`. Only the public-relevant summary is listed.
 
 ## 0.10.8
-- Demo videos with sound (45 s and 15 s) in `docs/media`.
+- Demo media in `docs/media`: 45-second video with sound and a 15-second GIF.
 - README rewritten (English main, Portuguese) with a step-by-step guide and a `CLAUDE.md` for coding assistants.
 
 ## 0.10.6

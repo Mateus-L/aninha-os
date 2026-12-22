@@ -97,7 +97,7 @@ here are Linux binaries).
 ### 3. Get the code and build
 
 ```bash
-git clone <this repository> aninha-os && cd aninha-os
+git clone https://github.com/Mateus-L/aninha-os.git && cd aninha-os
 bash scripts/test.sh                              # pure-logic tests, needs only the JDK
 TOOLS_DIR=~/tools bash scripts/check_compile.sh   # fast compile check against API 17
 TOOLS_DIR=~/tools bash scripts/build.sh           # -> build/AninhaOS.apk
