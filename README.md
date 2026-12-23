@@ -35,7 +35,7 @@ permission.
 
 | | |
 |---|---|
-| **Home** | Replaces the Android home screen. Three big tiles: Games, Bedtime, Photos & videos. Nothing to read. |
+| **Home** | Replaces the Android home screen. Three big tiles: Games, Bedtime, Photos & videos. Each tile has an icon and a name. |
 | **Opening** | After each boot, a calm starry sky waits until the tablet has finished loading, then the animated opening plays in full (sun, letters, kitty, balloons). |
 | **Games (built in)** | Bubbles, Memory (gets harder only after 3 wins at each size), Paint, Xylophone, Path, Kitty (virtual pet: feed, bath, sleep), Blocks (shape puzzles), Toys (fidget panel), Car, **Letters**. All drawn in code, all offline. |
 | **Letters (early literacy)** | Four corners: **Letters** (the whole alphabet A–Z, a picture for each letter: "A, de avião!" / "A is for apple!"), **My name** (family words), **Balloons** (pop syllables to build a word) and **Sounds** (the *sound* of each letter with a scene that makes it: Z = the bee's "zzz", V = the fan's "vvv"). Tapping a letter says its name **and** its sound. |

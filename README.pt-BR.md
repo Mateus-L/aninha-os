@@ -35,7 +35,7 @@ permissão de internet.
 
 | | |
 |---|---|
-| **Tela inicial** | Substitui a tela inicial do Android. Três botões grandes: Jogos, Hora de dormir, Fotos e filmes. Nada para ler. |
+| **Tela inicial** | Substitui a tela inicial do Android. Três botões grandes: Jogos, Hora de dormir, Fotos e filmes. Cada botão tem ícone e nome. |
 | **Abertura** | A cada vez que o tablet liga, um céu estrelado espera o sistema terminar de carregar e então a animação de abertura roda inteira (sol, letras, gatinha, balões). |
 | **Jogos (do sistema)** | Bolhas, Memória (só fica mais difícil depois de 3 vitórias em cada tamanho), Pintar, Xilofone, Caminho, Gatinha (bichinho virtual: comida, banho, sono), Blocos (encaixe de formas), Ferramentas (painel de brinquedos), Carrinho e **Letras**. Tudo desenhado em código, tudo offline. |
 | **Letras (alfabetização)** | Quatro cantinhos: **Letras** (o alfabeto inteiro, de A a Z, com uma figura para cada letra: "A, de avião!"), **Meu nome** (palavras da família), **Balões** (estourar as sílabas para formar a palavra) e **Sons** (o *som* de cada letra com uma cena que faz esse som: Z = o "zzz" da abelha, V = o "vvv" do ventilador). Tocar na letra diz o nome **e** o som. |

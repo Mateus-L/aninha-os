@@ -25,7 +25,7 @@ jobs:
         run: |
           mkdir -p _site/media
           cp -r site/. _site/
-          cp docs/media/aninha-os-45s.mp4 docs/media/aninha-os-cover.jpg _site/media/
+          cp docs/media/aninha-os-45s.mp4 docs/media/aninha-os-45s.pt-BR.vtt docs/media/aninha-os-45s.en.vtt docs/media/aninha-os-cover.jpg _site/media/
           touch _site/.nojekyll
       - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5.0.0
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1

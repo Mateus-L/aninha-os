@@ -4,6 +4,8 @@ Versions follow the app's `versionName`. Only the public-relevant summary is lis
 
 ## 0.10.8
 - Demo media in `docs/media`: 45-second video with sound and a 15-second GIF.
+- Demo video: the home-screen caption now says "big buttons, each with an icon and a name" (the tiles do have
+  short labels). Captions as WebVTT in Portuguese and English, also on the project page.
 - README rewritten (English main, Portuguese) with a step-by-step guide and a `CLAUDE.md` for coding assistants.
 
 ## 0.10.6
